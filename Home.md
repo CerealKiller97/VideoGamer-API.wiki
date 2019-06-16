@@ -35,7 +35,7 @@
 ```sh
 {
   "url": "localhost:5000/api",
-  "token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjU5IiwiZW1haWwiOiJzdGVmYW4uYm9nZGFub3Z"
+  "token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjU5I"
 }
 ```
 
