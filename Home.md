@@ -1,4 +1,4 @@
-# VideoGamer dokumantacija
+# VideoGamerAPI dokumantacija
 ## Tema i opis:
 - API je namenjen video igricama, moze se implementirati na veci deo prodavnica, blogova, portala. 
 - Projekat sadrzi dve aplikacije API i Web aplikaciju, koja predstavlja admin panel na kojoj se vrse CRUD operacije nad entititetima koje obicni korisnici ne mogu da menjanju.
@@ -39,11 +39,9 @@
 }
 ```
 
-
-
 ### SharedModels
  - U ovom projektu nalaze se svi deljeni **DTO(Data Transfer Object)** objekti za prenos podataka.
  - Za validaciju koriscena je biblioteka [FluentValidation](https://github.com/JeremySkinner/FluentValidation)
 
-### Dijagram baze
-
+### Dijagram baze => https://prnt.sc/o2oo78
+- Zahvalnica Nikoli Gavrilov za asistenciju
