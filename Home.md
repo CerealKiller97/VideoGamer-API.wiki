@@ -39,6 +39,10 @@
 }
 ```
 
+### PasswordHasing
+ - Biblioteka za hash-ovanje 
+ - Copyright [Dusan Malusev](https://github.com/malusev998)
+
 ### SharedModels
  - U ovom projektu nalaze se svi deljeni **DTO(Data Transfer Object)** objekti za prenos podataka.
  - Za validaciju koriscena je biblioteka [FluentValidation](https://github.com/JeremySkinner/FluentValidation)
