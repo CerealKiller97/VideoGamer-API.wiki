@@ -1,28 +1,49 @@
-ASP projekat dokumantacija
-Tema i opis:
-API je namenjen video igricama, moze se implementirati na veci deo restorana. Projekat sadrzi dve aplikacije API i Web aplikaciju, koja predstavlja admin panel na kojoj se vrse CRUD operacije nad entititetima koje obicni korisnici ne mogu da menjanju. API predstavlja skup endpointa preko kojih korisnik API-a moze da se registruje, loguje koje je omoguceno pomocu JWT tokena , uplacuje novac u svoj novcanik , lista svoje transakcije(uplata novca, i sve cene narudzbina), proverava stanje svog racuna, posalje mail admin-u. Za korisnika je takodje omogucena korpa u koju dodaje jela, kao i mogucnost da azurira kolicinu artikala koju zeli da kupi. Korisnik takodje moze da update-uje svoje podatke putem API-a.
+# VideoGamer dokumantacija
+## Tema i opis:
+- API je namenjen video igricama, moze se implementirati na veci deo prodavnica, blogova, portala. 
+- Projekat sadrzi dve aplikacije API i Web aplikaciju, koja predstavlja admin panel na kojoj se vrse CRUD operacije nad entititetima koje obicni korisnici ne mogu da menjanju.
+- API predstavlja skup endpointa preko kojih korisnik API-a moze da se registruje, loguje koje je omoguceno pomocu JWT tokena.
+- Omogucen je Full CRUD za sledece entitete:
+    * **Developer**
+    * **Publisher**
+    * **Games**
+    * **Genres**
+    * **Users**
 
-Dodatna uputstva
-Rute
-Za rutu Dish obican korisnik moze samo da izlista sva jela, odnosno samo api/dish , dok ostali endpoint-i su dostupni samo adminu. Rute koje ne ahtevaju slanje nikakvih parametara , znaci da se operacija radi preko id-a koji se sadrzi u tokenu
+- Prilikom pokretanja aplikacije popunice se fake podaci.
+- Koriscena biblioteka [Bogus](https://github.com/bchavez/Bogus) (generisanje fake podataka)
 
-FakeData
-Nakon pokretanja migracija, pokrenuti konzulnu aplikaciju FakeData(Applications/FakeData) koja ce popuniti tabele podacima i kreirati naloge sa kojima mozete da vrsite testiranja( admin i korisnik)
+**Napomena:** Ukoliko dodje do greske prilikom popunjava baze, izbrisati celu bazu i krenuti opet.
 
-Autorizacija preko swagger-a
-Kada se dobije token nakon logovanja, nije dovoljno samo njega nalepiti u Authorize, vec prvo napisati rec Bearer
+**Objasnjenje:** Bogus biblioteka generise duplikate, a neke kolone u tabelama imaju UNIQUE constraint.
+***
 
-Primer: Bearer jdnfsisdbfldshbafkbdfhbsadfuibdsakljvbsdakjbndoasufhaiuhbfjsdfdfsfgg
 
-Parametri za Mail
-Unesite svoje parametre u API/appsettings.json
+## Dodatna uputstva
 
-Parametri za logovanje
-1.Admin email: admin@admin.com password : admin
+### Autorizacija preko API-a
+- Sve rute zahtevaju JWT token, osim:
+  * api/login
+  * api/register
 
-2.User email: korisnik@korisnik.com password : korisnik
+- U svim ostalim rutama mora se dodati Autorization header i Bearer {{token}} koji se dobije od API-a.
 
-Update
-Prilikom updetovanja obrisati sve parametre koji se ne updete-uju i poslati samo one koje zelite da promenite.
+**Savet autora:**
 
-Dijagram baze - kliknite na link
+- U Insomnia / Postman http klient-u staviti token u environment i baseURL kao u sledecem primeru:
+
+```sh
+{
+  "url": "localhost:5000/api",
+  "token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjU5IiwiZW1haWwiOiJzdGVmYW4uYm9nZGFub3ZpYy45MC4xNkB"
+}
+```
+
+
+
+### SharedModels
+ - U ovom projektu nalaze se svi deljeni **DTO(Data Transfer Object)** objekti za prenos podataka.
+ - Za validaciju koriscena je biblioteka [FluentValidation](https://github.com/JeremySkinner/FluentValidation)
+
+### Dijagram baze
+
