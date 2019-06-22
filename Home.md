@@ -13,11 +13,7 @@
 - Prilikom pokretanja aplikacije popunice se fake podaci.
 - Koriscena biblioteka [Bogus](https://github.com/bchavez/Bogus) (generisanje fake podataka)
 
-**Napomena:** Ukoliko dodje do greske prilikom popunjava baze, izbrisati celu bazu i krenuti opet.
-
-**Objasnjenje:** Bogus biblioteka generise duplikate, a neke kolone u tabelama imaju UNIQUE constraint.
-***
-
+**Napomena:** Ukoliko dodje do greske prilikom popunjava baze, samo zakomentarisati AddGamePlatform i AddGameGenre u fajlu DatabaseSeeders.
 
 ## Dodatna uputstva
 
